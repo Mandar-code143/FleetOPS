@@ -1,0 +1,35 @@
+groups:
+  - name: fleetops-node-alerts
+    rules:
+      - alert: FleetOpsNodeExporterDown
+        expr: up{job="fleetops-nodes"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "FleetOps metrics exporter is down"
+          description: "Prometheus cannot scrape {{ $labels.instance }}."
+      - alert: FleetOpsHighCPU
+        expr: 100 - (avg by (instance) (rate(node_cpu_seconds_total{job="fleetops-nodes",mode="idle"}[2m])) * 100) > 90
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU utilization"
+          description: "CPU utilization on {{ $labels.instance }} is above 90% for 2 minutes."
+      - alert: FleetOpsHighMemory
+        expr: 100 * (1 - node_memory_MemAvailable_bytes{job="fleetops-nodes"} / node_memory_MemTotal_bytes{job="fleetops-nodes"}) > 90
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory utilization"
+          description: "Memory utilization on {{ $labels.instance }} is above 90% for 2 minutes."
+      - alert: FleetOpsHighDisk
+        expr: 100 * (1 - node_filesystem_avail_bytes{job="fleetops-nodes",fstype!="",mountpoint="/"} / node_filesystem_size_bytes{job="fleetops-nodes",fstype!="",mountpoint="/"}) > 90
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High root filesystem utilization"
+          description: "Root filesystem on {{ $labels.instance }} is above 90%."

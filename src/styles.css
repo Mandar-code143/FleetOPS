@@ -1,0 +1,243 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * FleetOps console design system.
+ * Dark-first infrastructure console: graphite base, cool neutral text,
+ * one restrained accent, and semantic state colors (ok / warn / crit / info).
+ */
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+  --radius-3xl: 12px;
+  --radius-4xl: 14px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-rail: var(--rail);
+  --color-grid: var(--grid);
+
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-crit: var(--crit);
+  --color-crit-soft: var(--crit-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-idle: var(--idle);
+  --color-idle-soft: var(--idle-soft);
+
+  --color-chart-1: var(--ok);
+  --color-chart-2: var(--info);
+  --color-chart-3: var(--warn);
+  --color-chart-4: var(--crit);
+  --color-chart-5: var(--accent);
+
+  --color-sidebar: var(--rail);
+  --color-sidebar-foreground: var(--foreground);
+  --color-sidebar-primary: var(--primary);
+  --color-sidebar-primary-foreground: var(--primary-foreground);
+  --color-sidebar-accent: var(--surface-raised);
+  --color-sidebar-accent-foreground: var(--foreground);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-ring: var(--ring);
+}
+
+:root {
+  --radius: 4px;
+
+  --background: oklch(0.166 0.008 250);
+  --foreground: oklch(0.925 0.008 245);
+  --surface: oklch(0.199 0.009 250);
+  --surface-raised: oklch(0.234 0.01 250);
+  --rail: oklch(0.152 0.008 250);
+  --grid: oklch(0.28 0.01 250);
+
+  --card: oklch(0.199 0.009 250);
+  --card-foreground: oklch(0.925 0.008 245);
+  --popover: oklch(0.212 0.01 250);
+  --popover-foreground: oklch(0.925 0.008 245);
+
+  --primary: oklch(0.74 0.1 203);
+  --primary-foreground: oklch(0.16 0.01 250);
+  --secondary: oklch(0.253 0.011 250);
+  --secondary-foreground: oklch(0.9 0.008 245);
+  --muted: oklch(0.235 0.01 250);
+  --muted-foreground: oklch(0.66 0.014 250);
+  --accent: oklch(0.74 0.1 203);
+  --accent-foreground: oklch(0.16 0.01 250);
+  --destructive: oklch(0.6 0.19 24);
+  --destructive-foreground: oklch(0.97 0.01 250);
+
+  --border: oklch(0.288 0.011 250);
+  --input: oklch(0.26 0.011 250);
+  --ring: oklch(0.74 0.1 203);
+
+  --ok: oklch(0.75 0.15 152);
+  --ok-soft: oklch(0.75 0.15 152 / 14%);
+  --warn: oklch(0.81 0.14 82);
+  --warn-soft: oklch(0.81 0.14 82 / 14%);
+  --crit: oklch(0.66 0.2 25);
+  --crit-soft: oklch(0.66 0.2 25 / 14%);
+  --info: oklch(0.73 0.11 233);
+  --info-soft: oklch(0.73 0.11 233 / 14%);
+  --idle: oklch(0.62 0.012 250);
+  --idle-soft: oklch(0.62 0.012 250 / 14%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.012em;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--accent) 32%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--surface-raised);
+    border: 2px solid var(--background);
+    border-radius: 999px;
+  }
+}
+
+/* Console primitives */
+
+@utility panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+@utility panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  border-bottom: 1px solid var(--border);
+}
+
+@utility label-caps {
+  font-size: 10.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+@utility mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+@utility grid-backdrop {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.14;
+}
+
+@utility scanline {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--border) 0px,
+    var(--border) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+}
+
+.console-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.console-table th {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.console-table td {
+  padding: 0.55rem 0.75rem;
+  border-top: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.console-table tbody tr:first-child td {
+  border-top: none;
+}
+
+.console-table tbody tr:hover td {
+  background-color: color-mix(in oklch, var(--surface-raised) 55%, transparent);
+}

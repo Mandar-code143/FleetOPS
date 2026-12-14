@@ -1,0 +1,20 @@
+[Unit]
+Description=FleetOps Linux Fleet Management Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/fleetops-agent/environment
+ExecStart=/usr/bin/env python3 /opt/fleetops-agent/fleetops_agent.py --config /etc/fleetops-agent/config.json
+Restart=always
+RestartSec=5
+User=root
+NoNewPrivileges=false
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/etc/fleetops-agent /var/lib/fleetops-agent
+
+[Install]
+WantedBy=multi-user.target

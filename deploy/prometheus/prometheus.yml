@@ -1,0 +1,17 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    service: fleetops
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: fleetops-nodes
+    http_sd_configs:
+      - url: __FLEETOPS_URL__/api/public/prometheus/targets
+        refresh_interval: 30s
+        authorization:
+          type: Bearer
+          credentials_file: /etc/prometheus/secrets/sd_token

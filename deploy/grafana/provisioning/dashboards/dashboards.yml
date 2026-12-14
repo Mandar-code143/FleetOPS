@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: FleetOps
+    orgId: 1
+    folder: FleetOps
+    type: file
+    disableDeletion: true
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/dashboards
