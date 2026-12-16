@@ -24,10 +24,13 @@ export const Route = createFileRoute("/auth")({
   component: AuthPage,
 });
 
+const DEMO_EMAIL = "mandardeshmukh167@gmail.com";
+const DEMO_PASSWORD = "mandar@143";
+
 function AuthPage() {
   const [mode, setMode] = useState<"signin" | "signup">("signin");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState(DEMO_EMAIL);
+  const [password, setPassword] = useState(DEMO_PASSWORD);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -123,13 +126,27 @@ function AuthPage() {
             type="button"
             className="w-full text-[12px] text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
             onClick={() => {
-              setMode(mode === "signin" ? "signup" : "signin");
+              const nextMode = mode === "signin" ? "signup" : "signin";
+              setMode(nextMode);
+              setEmail(nextMode === "signin" ? DEMO_EMAIL : "");
+              setPassword(nextMode === "signin" ? DEMO_PASSWORD : "");
               setError(null);
+              setNotice(null);
             }}
           >
             {mode === "signin" ? "No account yet? Create one" : "Already enrolled? Sign in"}
           </button>
         </form>
+
+        <div className="panel space-y-1 p-3 text-center font-mono text-[11px] text-muted-foreground">
+          <div className="label-caps">Evaluator demo credentials</div>
+          <div>
+            email: <span className="text-foreground">{DEMO_EMAIL}</span>
+          </div>
+          <div>
+            password: <span className="text-foreground">{DEMO_PASSWORD}</span>
+          </div>
+        </div>
 
         <p className="text-center font-mono text-[11px] text-muted-foreground">
           The first account created becomes fleet admin. Later accounts start read-only.
